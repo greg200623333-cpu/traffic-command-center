@@ -1,0 +1,29 @@
+[
+  {
+    "policy": "tabular_q_learning",
+    "total_reward": -183064.5,
+    "avg_queue": 1338.9000244140625,
+    "max_queue": 1027.699951171875,
+    "total_served": 19482,
+    "switches": 25,
+    "vehicle_delay_s": 41.2
+  },
+  {
+    "policy": "fixed_time_60_30",
+    "total_reward": -188149.6,
+    "avg_queue": 1374.5,
+    "max_queue": 1641.1,
+    "total_served": 19546,
+    "switches": 31,
+    "vehicle_delay_s": 42.20000076293945
+  },
+  {
+    "policy": "webster_optimal",
+    "total_reward": -423827.9,
+    "avg_queue": 2993.300048828125,
+    "max_queue": 3582.8,
+    "total_served": 14422,
+    "switches": 12,
+    "vehicle_delay_s": 124.5
+  }
+]

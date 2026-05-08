@@ -1,0 +1,48 @@
+version: "3.8"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
+      - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      - JWT_SECRET=${JWT_SECRET}
+      - ZHIPU_API_KEY=${ZHIPU_API_KEY}
+      - CRON_SECRET=${CRON_SECRET}
+      - ALGO_SECRET=${ALGO_SECRET}
+      - AMAP_API_KEY=${AMAP_API_KEY}
+      - TENCENT_MAP_KEY=${TENCENT_MAP_KEY}
+      - BAIDU_MAP_AK=${BAIDU_MAP_AK}
+      - PYTHON_ALGO_URL=http://python-algo:8000
+    depends_on:
+      python-algo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3002:3000"
+
+  python-algo:
+    build:
+      context: ./python-algorithm
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped

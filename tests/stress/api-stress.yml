@@ -1,0 +1,30 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - name: "Health check baseline"
+      duration: 60
+      arrivalRate: 20
+    - name: "Diagnose API load"
+      duration: 30
+      arrivalRate: 5
+
+scenarios:
+  - name: "System health probe"
+    flow:
+      - get:
+          url: "/api/health"
+          expect:
+            - statusCode: 200
+            - contentType: json
+
+  - name: "Diagnose API with API key"
+    flow:
+      - post:
+          url: "/api/v1/diagnose"
+          headers:
+            Authorization: "Bearer {{ $processEnvironment.TEST_API_KEY }}"
+            Content-Type: "application/json"
+          json:
+            imageBase64: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+            location: "压力测试路口"
+            engine: "pro"

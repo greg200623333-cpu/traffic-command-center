@@ -1,0 +1,39 @@
+# dependencies
+node_modules/
+
+# next.js build output
+.next/
+
+# environment files (contains secrets)
+.env.local
+.env.production
+.env
+
+# logs
+*.log
+logs/
+
+# screenshots & test artifacts
+screenshots/
+test-screenshots/
+test-results/
+
+# tmp files
+tmp_*.json
+
+# IDE
+.vscode/
+.idea/
+*.tsbuildinfo
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS
+Thumbs.db
+.DS_Store
+
+# docker (optional, usually kept)
+# Dockerfile
+# .dockerignore
